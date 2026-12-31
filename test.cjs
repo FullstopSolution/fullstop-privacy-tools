@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict')
+const read=f=>require('node:fs').readFileSync(f,'utf8')
+const source=read('core.js') 
+const run=new Function('assert','read',source+'\nreturn (async()=>{'+"assert.equal(clean('https://example.org/?utm_source=a&x=1&fbclid=2#page'),'https://example.org/?x=1#page')\n  assert.throws(()=>clean('javascript:alert(1)'))\n  assert.throws(()=>clean('https://user@example.org'))\n  assert.match(password(),/^[A-Za-z0-9_-]{24}$/)"+'})()')
+run(assert,read).then(()=>console.log('Passed'))
